@@ -8,32 +8,34 @@
 #![cfg(unix)]
 
 use cedrodb::Database;
-use std::io::{BufRead, BufReader};
-use std::path::PathBuf;
+use serde_json::json;
+use std::io::{BufRead, BufReader, Write};
+use std::path::Path;
 use std::process::{Command, Stdio};
 
-fn writer_binary() -> PathBuf {
-    // tests run from target/<profile>/deps; examples live in ../examples.
-    let mut path = std::env::current_exe().unwrap();
-    path.pop();
-    path.pop();
-    path.push("examples");
-    path.push("kill_loop_writer");
-    if !path.exists() {
-        // `cargo test --test kill_loop` does not build examples; build on demand.
-        let cargo = std::env::var("CARGO").unwrap_or_else(|_| "cargo".into());
-        let status = Command::new(cargo)
-            .args(["build", "--locked", "--example", "kill_loop_writer"])
-            .status()
-            .unwrap();
-        assert!(status.success());
+const CHILD_DIRECTORY: &str = "CEDRODB_KILL_LOOP_CHILD_DIRECTORY";
+
+fn write_until_killed(directory: &Path) -> Result<(), Box<dyn std::error::Error>> {
+    let database = Database::open(directory)?;
+    let stdout = std::io::stdout();
+    for sequence in 0u64.. {
+        let mut transaction = database.begin_write()?;
+        transaction.put("kill", &format!("{sequence:08}"), json!({"n": sequence}))?;
+        transaction.commit()?;
+        let mut out = stdout.lock();
+        writeln!(out, "ack {sequence}")?;
+        out.flush()?;
     }
-    assert!(path.exists(), "example binary missing: {}", path.display());
-    path
+    Ok(())
 }
 
 #[test]
 fn acknowledged_commits_survive_sigkill_at_varying_points() {
+    if let Some(directory) = std::env::var_os(CHILD_DIRECTORY) {
+        write_until_killed(Path::new(&directory)).expect("write child commits");
+        return;
+    }
+    let executable = std::env::current_exe().expect("locate the test executable");
     let root = std::env::temp_dir().join(format!("cedrodb-killloop-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     std::fs::create_dir(&root).unwrap();
@@ -43,8 +45,13 @@ fn acknowledged_commits_survive_sigkill_at_varying_points() {
         // Fresh directory per round so the prefix check is exact.
         let dir = root.join(format!("round-{round}"));
         std::fs::create_dir(&dir).unwrap();
-        let mut child = Command::new(writer_binary())
-            .arg(&dir)
+        let mut child = Command::new(&executable)
+            .args([
+                "--exact",
+                "acknowledged_commits_survive_sigkill_at_varying_points",
+                "--nocapture",
+            ])
+            .env(CHILD_DIRECTORY, &dir)
             .stdout(Stdio::piped())
             .spawn()
             .unwrap();
@@ -54,13 +61,16 @@ fn acknowledged_commits_survive_sigkill_at_varying_points() {
         if *target > 0 {
             for line in lines.by_ref() {
                 let line = line.unwrap();
-                let n: u64 = line.strip_prefix("ack ").unwrap().parse().unwrap();
-                last_ack = Some(n);
-                if n + 1 >= *target {
-                    break;
+                if let Some(sequence) = line.strip_prefix("ack ") {
+                    let n: u64 = sequence.parse().unwrap();
+                    last_ack = Some(n);
+                    if n + 1 >= *target {
+                        break;
+                    }
                 }
             }
         }
+        assert!(*target == 0 || last_ack.is_some_and(|n| n + 1 >= *target));
         child.kill().unwrap(); // SIGKILL
         child.wait().unwrap();
         // Acks printed before the kill but not yet read are still acknowledged.
