@@ -173,6 +173,14 @@ struct Inner {
     metrics: Arc<performance::SessionCounters>,
 }
 
+impl Drop for Inner {
+    fn drop(&mut self) {
+        // On Unix a forked child can keep this file description alive until exec,
+        // even after the owning handle drops its descriptor.
+        let _ = FileExt::unlock(&self.file);
+    }
+}
+
 /// One exclusively opened database directory, safe to share across threads.
 #[derive(Debug)]
 pub struct Database {
@@ -1235,6 +1243,27 @@ mod tests {
     use super::*;
     use serde_json::json;
     use std::time::{SystemTime, UNIX_EPOCH};
+
+    #[cfg(unix)]
+    #[test]
+    fn drop_releases_lock_even_with_a_duplicate_descriptor() {
+        let path = std::env::temp_dir().join(format!(
+            "cedrodb-drop-lock-{}-{}",
+            std::process::id(),
+            SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        let database = Database::open(&path).unwrap();
+        let duplicate = database.inner.lock().unwrap().file.try_clone().unwrap();
+        drop(database);
+        let reopened = Database::open(&path).expect("drop releases the file lock");
+        drop(duplicate);
+        assert!(matches!(Database::open(&path), Err(Error::DatabaseLocked)));
+        drop(reopened);
+        fs::remove_dir_all(path).unwrap();
+    }
 
     #[test]
     fn failed_commit_poisons_handle_until_reopen() {
