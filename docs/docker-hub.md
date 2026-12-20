@@ -32,6 +32,16 @@ docker run --rm -v cedrodb-data:/data uppython19/cedrodb:0.9.1 stats
 
 Keep the same volume for subsequent commands. The default database is `/data/db`; without a volume, data disappears when the container is removed.
 
+## Dashboard web (optional)
+
+Run the separate dashboard image when you want a browser interface similar to a lightweight OpenSearch Dashboard:
+
+```sh
+docker run --rm -p 8080:8080 -v cedrodb-data:/data uppython19/cedrodb-dashboard:0.1.0
+```
+
+Open `http://localhost:8080` to inspect statistics, collections, JSON documents and BM25 search results. The dashboard is local-first: it opens the database directly, never uploads your data, and keeps the CLI image unchanged. It is intended for local development and trusted networks; it has no authentication or TLS yet.
+
 ## What it provides for RAG
 
 RAG retrieves relevant evidence and gives it to an LLM before generation. CedroDB handles local storage and retrieval; your application remains responsible for extracting files, splitting text, creating embeddings, choosing the LLM, and presenting citations.
@@ -76,6 +86,16 @@ docker run --rm -v cedrodb-data:/data uppython19/cedrodb:0.9.1 stats
 ```
 
 Ejecuta `init` una sola vez sobre una base nueva. Conserva el mismo volumen en los siguientes comandos: la base predeterminada es `/data/db`. Sin un volumen, los datos desaparecen al eliminar el contenedor. La imagen se ejecuta como usuario `10001:10001`; los directorios del host montados deben permitirle escribir.
+
+## Dashboard web (opcional)
+
+Si quieres explorar CedroDB desde el navegador, usa la imagen separada del dashboard:
+
+```sh
+docker run --rm -p 8080:8080 -v cedrodb-data:/data uppython19/cedrodb-dashboard:0.1.0
+```
+
+Abre `http://localhost:8080` para ver estadísticas, colecciones, documentos JSON y resultados de búsqueda BM25. El dashboard es local: abre la base directamente, no sube tus datos y mantiene intacta la imagen de la CLI. Está pensado para desarrollo local y redes de confianza; todavía no incluye autenticación ni TLS.
 
 ### Guarda y recupera un documento
 
