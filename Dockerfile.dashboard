@@ -1,0 +1,9 @@
+# Build after publishing the matching CedroDB CLI image.
+FROM uppython19/cedrodb:0.9.1
+LABEL org.opencontainers.image.title="CedroDB Dashboard" \
+      org.opencontainers.image.description="Local web dashboard for exploring CedroDB collections and retrieval" \
+      org.opencontainers.image.source="https://github.com/uppy19d0/cedrodb"
+COPY --chown=10001:10001 dashboard /opt/cedrodb-dashboard
+ENV CEDRODB_DASHBOARD_HOST=0.0.0.0 CEDRODB_DASHBOARD_PORT=8080
+EXPOSE 8080
+ENTRYPOINT ["python", "/opt/cedrodb-dashboard/server.py"]

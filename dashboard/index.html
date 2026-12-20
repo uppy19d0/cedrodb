@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CedroDB Dashboard</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="mark">C</span><div><strong>CedroDB</strong><small>Local database dashboard</small></div></div><span class="status"><i></i> Connected</span></header>
+  <main>
+    <section class="hero"><div><p class="eyebrow">EMBEDDED DATABASE · RAG WORKSPACE</p><h1>Explore your data.<br><em>Understand your retrieval.</em></h1><p class="lede">A focused dashboard for local documents, hybrid search, collection health and RAG evidence.</p></div><div class="hero-card"><span>Database path</span><code id="dbPath">CEDRODB_PATH</code><strong id="version">Loading…</strong></div></section>
+    <section class="metrics" id="metrics"></section>
+    <section class="workspace">
+      <aside class="sidebar"><div class="side-title">Collections <button id="refresh" title="Refresh">↻</button></div><div id="collections" class="collections">Loading…</div><div class="side-note"><strong>How this works</strong><p>The dashboard opens one local database handle. It does not move data to a hosted service or generate embeddings.</p></div></aside>
+      <section class="content"><div class="searchbar"><select id="collectionSelect"><option value="">Choose a collection</option></select><input id="searchInput" placeholder="Search text in this collection…"><button id="searchButton">Search</button></div><div class="panel-head"><div><p class="eyebrow">DOCUMENT EXPLORER</p><h2 id="panelTitle">Select a collection</h2></div><span id="panelMeta"></span></div><div id="results" class="results"><div class="empty">Choose a collection to inspect its documents.</div></div></section>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
