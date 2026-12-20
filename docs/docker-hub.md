@@ -37,10 +37,10 @@ Keep the same volume for subsequent commands. The default database is `/data/db`
 Run the separate dashboard image when you want a browser interface similar to a lightweight OpenSearch Dashboard:
 
 ```sh
-docker run --rm -p 8080:8080 -v cedrodb-data:/data uppython19/cedrodb-dashboard:0.1.0
+docker run --rm -p 8080:8080 -v cedrodb-data:/data uppython19/cedrodb-dashboard:0.2.0
 ```
 
-Open `http://localhost:8080` to inspect statistics, collections, JSON documents and BM25 search results. The dashboard is local-first: it opens the database directly, never uploads your data, and keeps the CLI image unchanged. It is intended for local development and trusted networks; it has no authentication or TLS yet.
+Open `http://localhost:8080` to inspect statistics, collections, JSON documents, a safe query console and BM25/RAG search results. The dashboard supports `viewer`, `analyst` and `admin` roles through local environment configuration. It is local-first: it opens the database directly, never uploads your data, and keeps the CLI image unchanged. Put it behind a reverse proxy before exposing it to an untrusted network.
 
 ## What it provides for RAG
 
@@ -92,10 +92,10 @@ Ejecuta `init` una sola vez sobre una base nueva. Conserva el mismo volumen en l
 Si quieres explorar CedroDB desde el navegador, usa la imagen separada del dashboard:
 
 ```sh
-docker run --rm -p 8080:8080 -v cedrodb-data:/data uppython19/cedrodb-dashboard:0.1.0
+docker run --rm -p 8080:8080 -v cedrodb-data:/data uppython19/cedrodb-dashboard:0.2.0
 ```
 
-Abre `http://localhost:8080` para ver estadísticas, colecciones, documentos JSON y resultados de búsqueda BM25. El dashboard es local: abre la base directamente, no sube tus datos y mantiene intacta la imagen de la CLI. Está pensado para desarrollo local y redes de confianza; todavía no incluye autenticación ni TLS.
+Abre `http://localhost:8080` para ver estadísticas, colecciones, documentos JSON, una consola segura de queries y resultados de búsqueda BM25/RAG. El dashboard admite roles `viewer`, `analyst` y `admin` mediante variables de entorno locales. Es local: abre la base directamente, no sube tus datos y mantiene intacta la imagen de la CLI. Usa un reverse proxy antes de exponerlo a una red no confiable.
 
 ### Guarda y recupera un documento
 
