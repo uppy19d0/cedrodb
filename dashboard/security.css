@@ -1,2 +1,5 @@
 .security-warning{border:1px solid #755d2d;background:#302616;color:#f0c878;border-radius:6px;padding:11px;font-size:.7rem;line-height:1.5;margin-top:18px}
 .brand-logo{width:34px;height:34px;display:block;flex:none}.login-card .brand-logo{width:42px;height:42px}
+/* Keep legacy dashboard class names bound to Sillar tokens. */
+:root{font-family:var(--slr-font-sans);color:var(--slr-color-text);background:var(--slr-color-bg);--muted:var(--slr-color-muted);--line:var(--slr-color-border);--card:var(--slr-color-surface);--card2:var(--slr-color-surface-hover);--accent:var(--slr-color-brand);--warm:var(--slr-color-warning);--danger:var(--slr-color-danger)}
+body{background:radial-gradient(ellipse at 80% -10%,#20443b 0,transparent 42rem),var(--slr-color-bg)}.sidebar{background:var(--slr-color-surface-sunken);border-color:var(--slr-color-border)}.panel,.metric,.collection-card,.query-output,.login-card{box-shadow:var(--slr-shadow-card)}.primary{background:var(--slr-color-brand);color:var(--slr-color-brand-contrast)}.primary:hover{background:var(--slr-color-brand-hover)}
