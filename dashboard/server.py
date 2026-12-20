@@ -183,7 +183,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self._error(HTTPStatus.BAD_REQUEST, str(exc))
 
     def _static(self, path: str) -> None:
-        candidate = (ROOT / ("index.html" if path in ("", "/") else path.lstrip("/")).resolve())
+        candidate = (ROOT / ("index.html" if path in ("", "/") else path.lstrip("/"))).resolve()
         if (ROOT not in candidate.parents and candidate != ROOT) or not candidate.is_file():
             self._error(HTTPStatus.NOT_FOUND, "Not found")
             return
