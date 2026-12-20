@@ -14,6 +14,8 @@ CedroDB guarda documentos JSON y permite buscarlos por texto, por vectores o com
 
 # English
 
+Official Docker Hub repositories: [CLI/database](https://hub.docker.com/r/uppython19/cedrodb) and [Dashboard](https://hub.docker.com/r/uppython19/cedrodb-dashboard).
+
 **Local database for documents, RAG, and agent state.**
 
 CedroDB is an embedded Rust database for local retrieval-augmented generation, hybrid search, agent checkpoints, persistent jobs, and verifiable backups. It stores JSON documents and searches them with full-text BM25, exact cosine similarity, or Reciprocal Rank Fusion (RRF). The Docker image includes the Python SDK and CLI; it runs a command and exits, with no HTTP server or exposed ports.
@@ -37,7 +39,7 @@ Keep the same volume for subsequent commands. The default database is `/data/db`
 Run the separate dashboard image when you want a browser interface similar to a lightweight OpenSearch Dashboard:
 
 ```sh
-docker run --rm -p 8080:8080 -v cedrodb-data:/data uppython19/cedrodb-dashboard:0.2.0
+docker run --rm -p 8080:8080 -v cedrodb-data:/data uppython19/cedrodb-dashboard:0.3.0
 ```
 
 Open `http://localhost:8080` to inspect statistics, collections, JSON documents, a safe query console and BM25/RAG search results. The dashboard supports `viewer`, `analyst` and `admin` roles through local environment configuration. It is local-first: it opens the database directly, never uploads your data, and keeps the CLI image unchanged. Put it behind a reverse proxy before exposing it to an untrusted network.
@@ -92,7 +94,7 @@ Ejecuta `init` una sola vez sobre una base nueva. Conserva el mismo volumen en l
 Si quieres explorar CedroDB desde el navegador, usa la imagen separada del dashboard:
 
 ```sh
-docker run --rm -p 8080:8080 -v cedrodb-data:/data uppython19/cedrodb-dashboard:0.2.0
+docker run --rm -p 8080:8080 -v cedrodb-data:/data uppython19/cedrodb-dashboard:0.3.0
 ```
 
 Abre `http://localhost:8080` para ver estadísticas, colecciones, documentos JSON, una consola segura de queries y resultados de búsqueda BM25/RAG. El dashboard admite roles `viewer`, `analyst` y `admin` mediante variables de entorno locales. Es local: abre la base directamente, no sube tus datos y mantiene intacta la imagen de la CLI. Usa un reverse proxy antes de exponerlo a una red no confiable.

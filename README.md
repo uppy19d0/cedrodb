@@ -113,6 +113,7 @@ plan around the documented single-process limits.
 
 - [RAG tutorial and runnable Python example](docs/rag.md)
 - [Docker Hub: CLI for AMD64 and ARM64](https://hub.docker.com/r/uppython19/cedrodb)
+- [Docker Hub: Dashboard for AMD64 and ARM64](https://hub.docker.com/r/uppython19/cedrodb-dashboard)
 - [Docker Hub overview source](docs/docker-hub.md)
 
 ## Diagnose queries and memory retrieval
