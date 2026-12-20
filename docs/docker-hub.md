@@ -10,6 +10,56 @@ CedroDB guarda documentos JSON y permite buscarlos por texto, por vectores o com
 
 [Página del proyecto](https://www.ltavarez.me/cedrodb) · [Código y soporte](https://github.com/uppy19d0/cedrodb) · [CLI](https://github.com/uppy19d0/cedrodb/blob/main/docs/cli.md) · [Guía RAG](https://github.com/uppy19d0/cedrodb/blob/main/docs/rag.md)
 
+---
+
+# English
+
+**Local database for documents, RAG, and agent state.**
+
+CedroDB is an embedded Rust database for local retrieval-augmented generation, hybrid search, agent checkpoints, persistent jobs, and verifiable backups. It stores JSON documents and searches them with full-text BM25, exact cosine similarity, or Reciprocal Rank Fusion (RRF). The Docker image includes the Python SDK and CLI; it runs a command and exits, with no HTTP server or exposed ports.
+
+## Quick start
+
+Tag `0.9.1` supports **linux/amd64** and **linux/arm64**. Docker selects the right architecture automatically. On Windows, use Docker Desktop with Linux containers. On macOS, use Docker Desktop on Intel or Apple Silicon. On Linux, use Docker Engine.
+
+```sh
+docker pull uppython19/cedrodb:0.9.1
+docker run --rm uppython19/cedrodb:0.9.1 --version
+docker volume create cedrodb-data
+docker run --rm -v cedrodb-data:/data uppython19/cedrodb:0.9.1 init
+docker run --rm -v cedrodb-data:/data uppython19/cedrodb:0.9.1 stats
+```
+
+Keep the same volume for subsequent commands. The default database is `/data/db`; without a volume, data disappears when the container is removed.
+
+## What it provides for RAG
+
+RAG retrieves relevant evidence and gives it to an LLM before generation. CedroDB handles local storage and retrieval; your application remains responsible for extracting files, splitting text, creating embeddings, choosing the LLM, and presenting citations.
+
+- Hybrid retrieval with BM25, exact cosine similarity, and RRF.
+- Document metadata, source/chunk identifiers, filters, and scores.
+- Python `cedrodb.rag.RagIndex` for replacing, deleting, and retrieving document chunks transactionally.
+- No external model or embedding provider is required or imposed.
+- Persistent agent checkpoints, atomic batches, outbox events, durable jobs, and verified backups.
+
+## Python RAG client
+
+CedroDB is the database; **cedrodb-client** is an optional Python integration layer. Version 0.1.0 splits text, calls the embedding function you provide, indexes documents, retrieves passages, and builds citation-ready context. It does not include an LLM or a second storage engine.
+
+```sh
+python -m pip install https://www.ltavarez.me/downloads/cedrodb/cedrodb_client-0.1.0-py3-none-any.whl
+```
+
+See the [Python client examples](https://github.com/uppy19d0/cedrodb/tree/main/clients/python). The client is distributed as source and a wheel, not on PyPI, and is not preinstalled in this Docker image.
+
+## Current scope
+
+CedroDB 0.9 is **experimental** and is not production-validated. It is a single-process embedded database; active documents and indexes are held in RAM, vector retrieval is exact rather than ANN, and the default search budget is 10,000 candidates. It does not provide SQL, replication, integrated encryption, PDF extraction, embeddings, or LLM generation. Validate memory, latency, and retrieval quality with your corpus.
+
+Project links: [website](https://www.ltavarez.me/cedrodb) · [source and support](https://github.com/uppy19d0/cedrodb) · [RAG guide](https://github.com/uppy19d0/cedrodb/blob/main/docs/rag.md)
+
+---
+
 ## Empieza con Docker
 
 La etiqueta `0.9.1` contiene **linux/amd64** y **linux/arm64**. Docker elige la variante correspondiente. En Windows usa Docker Desktop en modo de contenedores Linux; en macOS funciona con Docker Desktop en Intel y Apple Silicon. En Linux utiliza Docker Engine.
