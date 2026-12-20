@@ -7,7 +7,7 @@ The dashboard is a local web interface for the embedded database. It is delibera
 ```sh
 docker volume create cedrodb-data
 docker run --rm -v cedrodb-data:/data uppython19/cedrodb:0.9.1 init
-docker run --rm -p 8080:8080 -v cedrodb-data:/data uppython19/cedrodb-dashboard:0.2.0
+docker run --rm -p 8080:8080 -v cedrodb-data:/data uppython19/cedrodb-dashboard:0.2.2
 ```
 
 Open <http://localhost:8080>. The first dashboard release provides:
@@ -27,7 +27,7 @@ Enable authentication with a local admin account:
 docker run --rm -p 8080:8080 \
   -e CEDRODB_ADMIN_USER=admin \
   -e CEDRODB_ADMIN_PASSWORD='use-a-long-password' \
-  -v cedrodb-data:/data uppython19/cedrodb-dashboard:0.2.0
+  -v cedrodb-data:/data uppython19/cedrodb-dashboard:0.2.2
 ```
 
 For multiple users, pass `CEDRODB_USERS_JSON`:

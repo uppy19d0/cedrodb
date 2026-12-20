@@ -16,7 +16,7 @@ docker run --rm --name cedrodb-dashboard \
   -e CEDRODB_ADMIN_USER=admin \
   -e CEDRODB_ADMIN_PASSWORD='change-this-password' \
   -v cedrodb-data:/data \
-  uppython19/cedrodb-dashboard:0.2.0
+  uppython19/cedrodb-dashboard:0.2.2
 ```
 
 Open **http://localhost:8080** and sign in with the credentials you configured.
@@ -83,7 +83,7 @@ docker run --rm --name cedrodb-dashboard -p 8080:8080 \
   -e CEDRODB_ADMIN_USER=admin \
   -e CEDRODB_ADMIN_PASSWORD='cambia-esta-clave' \
   -v cedrodb-data:/data \
-  uppython19/cedrodb-dashboard:0.2.0
+  uppython19/cedrodb-dashboard:0.2.2
 ```
 
 Abre **http://localhost:8080**. Los roles son `viewer` (lectura), `analyst` (queries y búsqueda RAG) y `admin` (acceso completo). Usa `/data` como volumen persistente y coloca la imagen detrás de HTTPS si la expones fuera de tu equipo.
