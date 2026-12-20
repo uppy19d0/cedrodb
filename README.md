@@ -6,7 +6,7 @@
 
 CedroDB is an embedded database with a Rust engine and native Node.js/TypeScript and Python libraries. Save an agent checkpoint and its document/outbox writes in one transaction, reject stale checkpoint revisions, and retrieve local memory using text, supplied embeddings or both. Documents, jobs, backups and a durable changefeed share one storage format.
 
-**CedroDB 0.9 is experimental.** We are approaching 1.0 through incremental, tested releases. The engine is not production validated; there are no superiority claims against SQLite, MDBX, UnQLite or DuckDB.
+**CedroDB 0.9 is a public product release.** It is delivered through incremental, tested releases with an explicit local-first scope. Review the single-process and memory boundaries against your workload; CedroDB makes no blanket superiority claims against SQLite, MDBX, UnQLite or DuckDB.
 
 [CLI commands](docs/cli.md) · [Performance tools](docs/performance.md) · [Installation guide](docs/installation.md) · [Agents and retrieval](docs/agents.md) · [Research](docs/ai-research.md) · [Node API](bindings/node/README.md) · [Python API](bindings/python/README.md) · [Backups](docs/backups.md) · [Recipes](docs/use-cases.md) · [Local jobs](docs/jobs.md) · [Changelog](CHANGELOG.md) · [Road to 1.0](docs/roadmap.md) · [Live examples](https://www.ltavarez.me/labs/cedrodb)
 
@@ -34,7 +34,7 @@ For Node.js see the [quick start](https://github.com/uppy19d0/cedrodb/blob/main/
 >
 > - **Single process.** One open handle owns a database directory; there is no multi-process access, server or replication.
 > - **Data in RAM.** All live documents and indexes are held in memory (default state limit 64 MiB); it cannot hold more data than fits in memory, and reopening replays the whole log.
-> - **Experimental 0.x.** Not production validated; on-disk and API stability is not promised before 1.0.
+> - **Public 0.x scope.** Review on-disk and API compatibility when upgrading; use the release notes and run restore drills for important data.
 > - **Durable by default, at a cost.** Every commit calls `fsync` (`sync_all`) before it becomes visible; this protects against process kill, not a guarantee against every power-loss or hardware fault.
 > - **No SQL.** Choose SQLite or another mature database when you need SQL, multi-process access or data larger than memory.
 >
@@ -89,7 +89,7 @@ Python integration layer. Its `RagClient` splits text, calls your batch embeddin
 function, indexes documents and builds bounded context with numbered citations.
 It uses CedroDB 0.9.1+ and does not provide an LLM or another storage engine.
 
-The experimental 0.1.0 client is available from `clients/python` and as a wheel
+The public 0.1.0 client is available from `clients/python` and as a wheel
 on [the project page](https://www.ltavarez.me/cedrodb#python-client). It is not
 published on PyPI or preinstalled in Docker image 0.9.1.
 
@@ -109,7 +109,7 @@ splits documents, generates embeddings, chooses context and calls the LLM.
 Use it for a bounded local knowledge base, agent memory and recoverable ingestion
 work. Checkpoints, persistent jobs and verified backups share the same Rust
 engine. Retrieval is exact and live data stays in RAM; benchmark your corpus and
-keep the experimental, single-process limits in mind.
+plan around the documented single-process limits.
 
 - [RAG tutorial and runnable Python example](docs/rag.md)
 - [Docker Hub: CLI for AMD64 and ARM64](https://hub.docker.com/r/uppython19/cedrodb)

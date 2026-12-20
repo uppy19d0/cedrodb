@@ -64,7 +64,7 @@ See the [Python client examples](https://github.com/uppy19d0/cedrodb/tree/main/c
 
 ## Current scope
 
-CedroDB 0.9 is **experimental** and is not production-validated. It is a single-process embedded database; active documents and indexes are held in RAM, vector retrieval is exact rather than ANN, and the default search budget is 10,000 candidates. It does not provide SQL, replication, integrated encryption, PDF extraction, embeddings, or LLM generation. Validate memory, latency, and retrieval quality with your corpus.
+CedroDB 0.9 is a **public product release with an explicit local-first scope**. It is a single-process embedded database; active documents and indexes are held in RAM, vector retrieval is exact rather than ANN, and the default search budget is 10,000 candidates. It does not provide SQL, replication, integrated encryption, PDF extraction, embeddings, or LLM generation. Validate memory, latency, and retrieval quality with your corpus.
 
 Project links: [website](https://www.ltavarez.me/cedrodb) · [source and support](https://github.com/uppy19d0/cedrodb) · [RAG guide](https://github.com/uppy19d0/cedrodb/blob/main/docs/rag.md)
 
@@ -160,7 +160,7 @@ El archivo de respaldo y el destino de restauración deben ser nuevos. Guarda ta
 
 ## Alcance actual
 
-CedroDB 0.9 es **experimental** y no está validado para producción. Un solo proceso posee la base; sus operaciones se serializan y los documentos e índices activos viven en RAM. El estado codificado tiene un límite predeterminado de 64 MiB; no es un límite de memoria RSS.
+CedroDB 0.9 es una **versión pública de producto con alcance local explícito**. Un solo proceso posee la base; sus operaciones se serializan y los documentos e índices activos viven en RAM. El estado codificado tiene un límite predeterminado de 64 MiB; no es un límite de memoria RSS.
 
 La recuperación vectorial es exacta, no un índice ANN. El presupuesto de búsqueda predeterminado es de 10 000 candidatos: si se supera, la operación devuelve un error. Mide recuperación, memoria y latencia con tu corpus. No incluye generación de embeddings, LLM, extracción de PDF, SQL, replicación, cifrado integrado ni compactación del historial. Borrar un documento no elimina sus versiones históricas del log ni de los backups.
 
@@ -169,7 +169,7 @@ Para un servicio compartido entre procesos o un corpus que exceda la RAM, evalú
 ## Cliente Python para integrar RAG
 
 CedroDB es la base de datos; **cedrodb-client** es una capa opcional de integración.
-Su primera versión experimental, 0.1.0, divide texto, utiliza una función de
+Su primera versión pública, 0.1.0, divide texto, utiliza una función de
 embeddings que tú conectas, indexa documentos y construye contexto con referencias.
 No incluye un LLM ni un segundo motor de almacenamiento.
 

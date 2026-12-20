@@ -14,7 +14,7 @@ Consulta [la guía del cliente](../clients/python/README.md) si prefieres empeza
 con texto completo. El `RagIndex` mostrado abajo es la API de menor nivel para
 quienes ya preparan sus fragmentos y vectores.
 
-El cliente 0.1.0 es experimental y se distribuye por código fuente y wheel desde
+El cliente 0.1.0 es una versión pública de integración y se distribuye por código fuente y wheel desde
 la página del proyecto. No está publicado en PyPI ni incluido en Docker 0.9.1.
 
 ## Para qué sirve en una aplicación RAG
@@ -96,9 +96,8 @@ en el volumen. Este ejemplo imprime pasajes, no una respuesta de un LLM.
 
 ### Cuándo encaja
 
-Asistentes de documentación local, prototipos de memoria de agentes y catálogos
-acotados que pertenecen a un solo proceso. CedroDB sigue siendo experimental:
-no está validado para producción. Todos los documentos e índices activos viven
+Asistentes de documentación local, memoria de agentes y catálogos acotados que
+pertenecen a un solo proceso. CedroDB tiene un alcance local explícito: todos los documentos e índices activos viven
 en RAM; el límite predeterminado de estado codificado es 64 MiB. No incorpora
 índices ANN, replicación, cifrado ni compactación. Para un corpus grande o acceso
 desde múltiples procesos, evalúa una base o servicio de búsqueda que cubra esos
