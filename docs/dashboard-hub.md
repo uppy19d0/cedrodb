@@ -21,6 +21,22 @@ docker run --rm --name cedrodb-dashboard \
 
 Open **http://localhost:8080** and sign in with the credentials you configured.
 
+### Docker Compose
+
+The repository includes `docker-compose.dashboard.yml`:
+
+```sh
+docker compose -f docker-compose.dashboard.yml up -d
+```
+
+For a first local boot it defaults to `admin` / `admin`. This is intentionally convenient, not secure. Create a `.env` file and change both values before sharing or publishing the port:
+
+```env
+CEDRODB_ADMIN_USER=your-admin
+CEDRODB_ADMIN_PASSWORD=use-a-long-unique-password
+CEDRODB_DASHBOARD_PORT=8080
+```
+
 ## What is included
 
 - **Overview:** document count, collections, log size, cursor position and collection health.
@@ -71,6 +87,8 @@ docker run --rm --name cedrodb-dashboard -p 8080:8080 \
 ```
 
 Abre **http://localhost:8080**. Los roles son `viewer` (lectura), `analyst` (queries y búsqueda RAG) y `admin` (acceso completo). Usa `/data` como volumen persistente y coloca la imagen detrás de HTTPS si la expones fuera de tu equipo.
+
+El archivo `docker-compose.dashboard.yml` permite definir las credenciales desde `.env`. Por comodidad, el valor inicial es `admin` / `admin`; cámbialo siempre antes de publicar el puerto en Internet. Usa un reverse proxy con HTTPS, control de acceso y una red privada.
 
 ## Project links
 

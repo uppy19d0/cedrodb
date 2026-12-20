@@ -22,7 +22,7 @@ def json_bytes(value: object) -> bytes:
     return json.dumps(value, ensure_ascii=False).encode("utf-8")
 
 
-def load_users() -> dict[str, dict[str, str]]:
+def load_users() -> tuple[dict[str, dict[str, str]], bool]:
     raw = os.environ.get("CEDRODB_USERS_JSON", "")
     if raw:
         parsed = json.loads(raw)
@@ -32,7 +32,7 @@ def load_users() -> dict[str, dict[str, str]]:
     elif os.environ.get("CEDRODB_ADMIN_PASSWORD"):
         users = {os.environ.get("CEDRODB_ADMIN_USER", "admin"): {"password": os.environ["CEDRODB_ADMIN_PASSWORD"], "role": "admin"}}
     else:
-        return {}
+        return ({"admin": {"password": "admin", "role": "admin"}}, True)
     result: dict[str, dict[str, str]] = {}
     for username, item in users.items():
         if isinstance(item, str):
@@ -40,7 +40,7 @@ def load_users() -> dict[str, dict[str, str]]:
         if not isinstance(item, dict) or item.get("role") not in ROLES or not item.get("password"):
             raise ValueError(f"Invalid user configuration for {username}")
         result[str(username)] = {"password": str(item["password"]), "role": str(item["role"])}
-    return result
+    return result, False
 
 
 class DashboardHandler(BaseHTTPRequestHandler):
@@ -86,7 +86,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802
         parsed = urlparse(self.path)
         if parsed.path in ("/api/auth/status", "/api/me"):
-            self._json(HTTPStatus.OK, {"auth_enabled": bool(self.server.users), "user": self._user()})
+            self._json(HTTPStatus.OK, {"auth_enabled": True, "default_credentials": self.server.default_credentials, "user": self._user()})
             return
         if parsed.path.startswith("/api/"):
             if not self._required():
@@ -202,7 +202,7 @@ def main() -> None:
     with Database(args.db) as database:
         server = ThreadingHTTPServer((args.host, args.port), DashboardHandler)
         server.database = database  # type: ignore[attr-defined]
-        server.users = load_users()  # type: ignore[attr-defined]
+        server.users, server.default_credentials = load_users()  # type: ignore[attr-defined]
         server.sessions = {}  # type: ignore[attr-defined]
         print(f"CedroDB Dashboard listening on http://{args.host}:{args.port}")
         try:

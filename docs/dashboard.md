@@ -37,3 +37,21 @@ For multiple users, pass `CEDRODB_USERS_JSON`:
 ```
 
 This dashboard is intended for local development and trusted networks. It has no TLS termination or external identity provider; put it behind your own reverse proxy before using it across an untrusted network. CedroDB remains an embedded, single-process database, so the dashboard should be the owner of the database directory while it is running.
+
+## Docker Compose
+
+Use the repository template to start the official image:
+
+```sh
+docker compose -f docker-compose.dashboard.yml up -d
+```
+
+The template defaults to `admin` / `admin` only to make a first local boot easy. Change both values in a `.env` file before sharing the port:
+
+```env
+CEDRODB_ADMIN_USER=your-admin
+CEDRODB_ADMIN_PASSWORD=use-a-long-unique-password
+CEDRODB_DASHBOARD_PORT=8080
+```
+
+For Internet access, publish it through a reverse proxy with HTTPS and access controls. Do not expose the development port directly.
