@@ -4,7 +4,7 @@
 
 **Local storage for agent checkpoints, searchable memory and recoverable work.**
 
-CedroDB is a Rust engine with native Node.js/TypeScript and Python libraries. Save an agent checkpoint and its document/outbox writes in one transaction, reject stale checkpoint revisions, and retrieve local memory using text, supplied embeddings or both. Documents, jobs, backups and a durable changefeed share one storage format.
+CedroDB is an embedded database with a Rust engine and native Node.js/TypeScript and Python libraries. Save an agent checkpoint and its document/outbox writes in one transaction, reject stale checkpoint revisions, and retrieve local memory using text, supplied embeddings or both. Documents, jobs, backups and a durable changefeed share one storage format.
 
 **CedroDB 0.9 is experimental.** We are approaching 1.0 through incremental, tested releases. The engine is not production validated; there are no superiority claims against SQLite, MDBX, UnQLite or DuckDB.
 
@@ -68,6 +68,52 @@ python -m pip install cedrodb==0.9.1
 ```
 
 Python supports 3.9+; its source distribution needs Rust 1.85+ and a platform linker. Node supports 18+, includes binaries for macOS ARM64/x64, Linux x64 with compatible glibc and Windows x64, and needs Rust 1.88+ for its source fallback. [Distribution details](docs/native-libraries.md).
+
+## Docker CLI
+
+Build the CLI image from this checkout and check its native runtime:
+
+```sh
+docker build -t cedrodb:0.9.1 .
+docker run --rm cedrodb:0.9.1 doctor
+```
+
+Use a volume mounted at `/data` to persist databases. See the
+[Docker guide](docs/docker.md) for commands, backups and Docker Hub publishing.
+The image runs the CLI; it does not start a network server.
+
+## Python integration client
+
+CedroDB is the database; **cedrodb-client** is an optional, separately versioned
+Python integration layer. Its `RagClient` splits text, calls your batch embedding
+function, indexes documents and builds bounded context with numbered citations.
+It uses CedroDB 0.9.1+ and does not provide an LLM or another storage engine.
+
+The experimental 0.1.0 client is available from `clients/python` and as a wheel
+on [the project page](https://www.ltavarez.me/cedrodb#python-client). It is not
+published on PyPI or preinstalled in Docker image 0.9.1.
+
+```sh
+python -m pip install ./clients/python
+```
+
+[Client API, embedding adapter and examples](clients/python/README.md).
+
+## Local RAG: from documents to cited context
+
+CedroDB stores chunks, metadata and application-supplied embeddings. Its Python
+`RagIndex` helper replaces a source atomically and retrieves passages with source
+references using text, vector or hybrid search. Your application extracts and
+splits documents, generates embeddings, chooses context and calls the LLM.
+
+Use it for a bounded local knowledge base, agent memory and recoverable ingestion
+work. Checkpoints, persistent jobs and verified backups share the same Rust
+engine. Retrieval is exact and live data stays in RAM; benchmark your corpus and
+keep the experimental, single-process limits in mind.
+
+- [RAG tutorial and runnable Python example](docs/rag.md)
+- [Docker Hub: CLI for AMD64 and ARM64](https://hub.docker.com/r/uppython19/cedrodb)
+- [Docker Hub overview source](docs/docker-hub.md)
 
 ## Diagnose queries and memory retrieval
 

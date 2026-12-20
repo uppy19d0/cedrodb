@@ -1,0 +1,23 @@
+# Only send source files needed by the Python wheel build.
+**
+!Dockerfile
+!.dockerignore
+!Cargo.toml
+!LICENSE
+!src/
+!src/**/*.rs
+!bindings/
+!bindings/python/
+!bindings/python/Cargo.toml
+!bindings/python/Cargo.lock
+!bindings/python/pyproject.toml
+!bindings/python/README.md
+!bindings/python/src/
+!bindings/python/src/**/*.rs
+!bindings/python/scripts/
+!bindings/python/scripts/prepare_core.py
+!bindings/python/python/
+!bindings/python/python/**/
+!bindings/python/python/**/*.py
+!bindings/python/python/**/*.pyi
+!bindings/python/python/**/py.typed

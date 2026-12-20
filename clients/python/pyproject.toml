@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cedrodb-client"
+version = "0.1.0"
+description = "A provider-independent Python RAG client for the CedroDB embedded database"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Luis Tavarez"}]
+dependencies = ["cedrodb>=0.9.1,<0.10"]
+
+[project.urls]
+Repository = "https://github.com/uppy19d0/cedrodb"
+Homepage = "https://www.ltavarez.me/cedrodb"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cedrodb_client = ["py.typed"]

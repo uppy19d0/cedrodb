@@ -1,0 +1,124 @@
+<img src="https://raw.githubusercontent.com/uppy19d0/cedrodb/main/docs/assets/cedrodb-logo.png" alt="CedroDB" width="160" />
+
+# CedroDB
+
+**Base de datos local para documentos, RAG y estado de agentes.**
+
+Embedded Rust storage for local RAG, hybrid retrieval, agent checkpoints and persistent jobs. Python CLI image for Linux AMD64 and ARM64.
+
+CedroDB guarda documentos JSON y permite buscarlos por texto, por vectores o combinando ambos. Su motor Rust se integra en aplicaciones Python y Node.js. Esta imagen incluye el SDK de Python y la CLI: ejecuta un comando y termina. No levanta un servidor HTTP ni necesita publicar puertos.
+
+[Página del proyecto](https://www.ltavarez.me/cedrodb) · [Código y soporte](https://github.com/uppy19d0/cedrodb) · [CLI](https://github.com/uppy19d0/cedrodb/blob/main/docs/cli.md) · [Guía RAG](https://github.com/uppy19d0/cedrodb/blob/main/docs/rag.md)
+
+## Empieza con Docker
+
+La etiqueta `0.9.1` contiene **linux/amd64** y **linux/arm64**. Docker elige la variante correspondiente. En Windows usa Docker Desktop en modo de contenedores Linux; en macOS funciona con Docker Desktop en Intel y Apple Silicon. En Linux utiliza Docker Engine.
+
+Estos comandos funcionan en PowerShell y en terminales de macOS/Linux:
+
+```sh
+docker pull uppython19/cedrodb:0.9.1
+docker run --rm uppython19/cedrodb:0.9.1 --version
+docker run --rm uppython19/cedrodb:0.9.1 --help
+docker volume create cedrodb-data
+docker run --rm -v cedrodb-data:/data uppython19/cedrodb:0.9.1 init
+docker run --rm -v cedrodb-data:/data uppython19/cedrodb:0.9.1 stats
+```
+
+Ejecuta `init` una sola vez sobre una base nueva. Conserva el mismo volumen en los siguientes comandos: la base predeterminada es `/data/db`. Sin un volumen, los datos desaparecen al eliminar el contenedor. La imagen se ejecuta como usuario `10001:10001`; los directorios del host montados deben permitirle escribir.
+
+### Guarda y recupera un documento
+
+Guarda este contenido en un archivo local `document.json`:
+
+```json
+{"text":"Las devoluciones se aceptan durante 30 días.","locale":"es"}
+```
+
+En macOS/Linux:
+
+```sh
+cat document.json | docker run --rm -i -v cedrodb-data:/data uppython19/cedrodb:0.9.1 put notes returns --stdin
+```
+
+En PowerShell:
+
+```powershell
+Get-Content -Raw document.json | docker run --rm -i -v cedrodb-data:/data uppython19/cedrodb:0.9.1 put notes returns --stdin
+```
+
+Después, en cualquier terminal:
+
+```sh
+docker run --rm -v cedrodb-data:/data uppython19/cedrodb:0.9.1 get notes returns
+docker run --rm -v cedrodb-data:/data uppython19/cedrodb:0.9.1 search notes --text devoluciones
+docker run --rm -v cedrodb-data:/data uppython19/cedrodb:0.9.1 verify
+```
+
+## Qué aporta a un RAG
+
+RAG significa recuperar información para darle contexto a un modelo antes de generar una respuesta. CedroDB cubre el almacenamiento y la recuperación local; tu aplicación elige el modelo y construye la respuesta.
+
+| Etapa | Responsabilidad |
+| --- | --- |
+| Leer PDF, web o archivos y dividir el texto | Tu aplicación extrae y prepara los fragmentos. |
+| Calcular embeddings | Tu modelo local o proveedor genera los vectores de documentos y consultas. |
+| Guardar y recuperar evidencia | CedroDB almacena fragmentos y metadatos y combina BM25, coseno exacto y RRF. |
+| Responder con fuentes | Tu aplicación selecciona el contexto, llama al LLM y conserva las referencias. |
+
+El SDK Python incluye `cedrodb.rag.RagIndex` para reemplazar los fragmentos de una fuente en una sola transacción, eliminar sus fragmentos activos y recuperar pasajes con `source`, `chunk`, texto, metadatos y puntuaciones. Cada corpus se organiza por modelo y dimensiones. Los filtros ayudan a seleccionar documentos, pero la autorización de usuarios pertenece a tu aplicación.
+
+Consulta el [ejemplo RAG ejecutable](https://github.com/uppy19d0/cedrodb/blob/main/bindings/python/examples/rag_retrieval.py). Usa vectores sintéticos para demostrar la API; no mide la calidad semántica de un modelo. Para ejecutar un script propio dentro de esta imagen, monta su directorio en `/app` y cambia el entrypoint a `python`.
+
+## Más allá de la búsqueda
+
+- **Retomar agentes:** checkpoints JSON con revisión esperada para rechazar escrituras obsoletas.
+- **Confirmar estado y eventos juntos:** lotes atómicos y outbox; la entrega externa y su deduplicación las controla la aplicación.
+- **Recuperar trabajo pendiente:** colas persistentes con prioridad, leases y reintentos; tú ejecutas los workers.
+- **Mover y comprobar datos:** backups del historial completo, restauración verificada y formato compartido por Python y Node.js.
+- **Entender el coste de una consulta:** diagnósticos y perfiles de búsquedas con candidatos examinados y tiempos del motor.
+- **Elegir tus modelos:** el motor no llama servicios externos ni impone un proveedor de embeddings. El carácter local del flujo completo depende de los modelos y servicios que conectes.
+
+## Respaldos
+
+```sh
+docker run --rm -v cedrodb-data:/data uppython19/cedrodb:0.9.1 backup /data/snapshot.cedrobak
+docker run --rm -v cedrodb-data:/data uppython19/cedrodb:0.9.1 restore /data/snapshot.cedrobak --db /data/restored
+```
+
+El archivo de respaldo y el destino de restauración deben ser nuevos. Guarda también copias fuera del volumen original.
+
+## Alcance actual
+
+CedroDB 0.9 es **experimental** y no está validado para producción. Un solo proceso posee la base; sus operaciones se serializan y los documentos e índices activos viven en RAM. El estado codificado tiene un límite predeterminado de 64 MiB; no es un límite de memoria RSS.
+
+La recuperación vectorial es exacta, no un índice ANN. El presupuesto de búsqueda predeterminado es de 10 000 candidatos: si se supera, la operación devuelve un error. Mide recuperación, memoria y latencia con tu corpus. No incluye generación de embeddings, LLM, extracción de PDF, SQL, replicación, cifrado integrado ni compactación del historial. Borrar un documento no elimina sus versiones históricas del log ni de los backups.
+
+Para un servicio compartido entre procesos o un corpus que exceda la RAM, evalúa una base o servicio de búsqueda adecuado a esos requisitos. Recuperar fuentes no garantiza que un LLM las cite correctamente: valida la evidencia y permite respuestas sin resultado.
+
+## Cliente Python para integrar RAG
+
+CedroDB es la base de datos; **cedrodb-client** es una capa opcional de integración.
+Su primera versión experimental, 0.1.0, divide texto, utiliza una función de
+embeddings que tú conectas, indexa documentos y construye contexto con referencias.
+No incluye un LLM ni un segundo motor de almacenamiento.
+
+```sh
+python -m pip install https://www.ltavarez.me/downloads/cedrodb/cedrodb_client-0.1.0-py3-none-any.whl
+```
+
+Consulta [el cliente Python y sus ejemplos](https://github.com/uppy19d0/cedrodb/tree/main/clients/python).
+Se distribuye como código fuente y wheel, no en PyPI. **No viene preinstalado en
+esta imagen Docker 0.9.1**: úsalo en tu entorno Python o en una imagen de aplicación
+derivada. Su dependencia es la base de datos `cedrodb>=0.9.1,<0.10`.
+
+## SDKs y licencia
+
+```sh
+python -m pip install cedrodb==0.9.1
+npm install cedrodb@0.9.0
+```
+
+El helper `RagIndex` pertenece al SDK Python; Node.js ofrece búsqueda y checkpoints mediante sus APIs de colecciones y agentes. La imagen Docker incluye Python, no Node.js.
+
+Licencia [MIT](https://github.com/uppy19d0/cedrodb/blob/main/LICENSE). Creado por [Luis Tavarez](https://www.ltavarez.me). Los componentes de terceros conservan sus licencias.
