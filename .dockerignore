@@ -1,6 +1,7 @@
 # Only send source files needed by the Python wheel build.
 **
 !Dockerfile
+!Dockerfile.dashboard
 !.dockerignore
 !Cargo.toml
 !LICENSE
@@ -21,3 +22,5 @@
 !bindings/python/python/**/*.py
 !bindings/python/python/**/*.pyi
 !bindings/python/python/**/py.typed
+!dashboard/
+!dashboard/**
