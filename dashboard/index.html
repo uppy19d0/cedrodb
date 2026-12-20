@@ -1,19 +1,7 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>CedroDB Dashboard</title><link rel="stylesheet" href="/styles.css">
-</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CedroDB Console</title><link rel="stylesheet" href="/styles.css"></head>
 <body>
-  <header class="topbar"><div class="brand"><span class="mark">C</span><div><strong>CedroDB</strong><small>Local database dashboard</small></div></div><span class="status"><i></i> Connected</span></header>
-  <main>
-    <section class="hero"><div><p class="eyebrow">EMBEDDED DATABASE · RAG WORKSPACE</p><h1>Explore your data.<br><em>Understand your retrieval.</em></h1><p class="lede">A focused dashboard for local documents, hybrid search, collection health and RAG evidence.</p></div><div class="hero-card"><span>Database path</span><code id="dbPath">CEDRODB_PATH</code><strong id="version">Loading…</strong></div></section>
-    <section class="metrics" id="metrics"></section>
-    <section class="workspace">
-      <aside class="sidebar"><div class="side-title">Collections <button id="refresh" title="Refresh">↻</button></div><div id="collections" class="collections">Loading…</div><div class="side-note"><strong>How this works</strong><p>The dashboard opens one local database handle. It does not move data to a hosted service or generate embeddings.</p></div></aside>
-      <section class="content"><div class="searchbar"><select id="collectionSelect"><option value="">Choose a collection</option></select><input id="searchInput" placeholder="Search text in this collection…"><button id="searchButton">Search</button></div><div class="panel-head"><div><p class="eyebrow">DOCUMENT EXPLORER</p><h2 id="panelTitle">Select a collection</h2></div><span id="panelMeta"></span></div><div id="results" class="results"><div class="empty">Choose a collection to inspect its documents.</div></div></section>
-    </section>
-  </main>
-  <script src="/app.js"></script>
-</body>
-</html>
+<div id="login" class="login-screen hidden"><div class="login-card"><div class="brand"><span class="mark">C</span><div><strong>CedroDB</strong><small>Database Console</small></div></div><p class="eyebrow">SECURE LOCAL ACCESS</p><h1>Welcome back.</h1><p class="muted">Sign in to inspect collections, run queries and review retrieval evidence.</p><form id="loginForm"><label>Username<input name="username" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="primary full">Sign in</button><p id="loginError" class="error"></p></form></div></div>
+<div id="app" class="app-shell"><aside class="sidebar"><div class="brand side-brand"><span class="mark">C</span><div><strong>CedroDB</strong><small>Database Console</small></div></div><nav><button class="nav-item active" data-view="overview"><span>◈</span>Overview</button><button class="nav-item" data-view="collections"><span>▦</span>Collections</button><button class="nav-item" data-view="query"><span>⌘</span>Query console</button><button class="nav-item" data-view="rag"><span>✦</span>RAG search</button><button class="nav-item" data-view="diagnostics"><span>⌁</span>Diagnostics</button></nav><div class="side-footer"><span class="secure-dot"></span><div><strong id="authLabel">Local mode</strong><small id="roleLabel">No authentication configured</small></div><button id="logout" class="logout hidden">Sign out</button></div></aside>
+<main class="main"><header class="topbar"><div><p class="eyebrow">CEDRODB / CONTROL PLANE</p><h2 id="viewTitle">Overview</h2></div><div class="top-actions"><span id="connection" class="connection"><i></i> Connected</span><button id="refresh" class="icon-button">↻</button></div></header><div id="view" class="view"></div></main></div>
+<script src="/app.js"></script></body></html>
