@@ -12,6 +12,22 @@ permissions:
   attestations: write
 
 jobs:
+  msrv:
+    name: Rust MSRV 1.74
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@1.74.0
+      - run: cargo test --locked
+
+  release-tests:
+    name: Release-mode regression tests
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --release --locked
+
   test:
     strategy:
       matrix:
