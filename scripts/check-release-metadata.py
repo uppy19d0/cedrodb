@@ -25,8 +25,8 @@ assert json.loads(read('bindings/node/package.json'))['version'] == expected
 assert "version: '" + expected + "'" in read('bindings/node/index.cjs')
 assert "export const version: '" + expected + "'" in read('bindings/node/index.d.ts')
 assert '__version__ = "' + expected + '"' in read('bindings/python/python/cedrodb/__init__.py')
-# The 0.9.1 distribution is published to PyPI. npm still serves 0.9.0.
-npm_install = '0.9.0' if expected == '0.9.1' else expected
+# Keep the current package instructions aligned across registries.
+npm_install = expected
 assert 'npm install cedrodb@' + npm_install in read('README.md')
 assert 'npm install cedrodb@' + npm_install in read('bindings/node/README.md')
 assert '**Pre-1.0 compatibility.**' in read('bindings/node/README.md')

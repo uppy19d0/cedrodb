@@ -13,7 +13,7 @@ CedroDB is an embedded database with a Rust engine and native Node.js/TypeScript
 ## Quick start
 
 ```sh
-npm install cedrodb@0.9.0        # Node.js 18+
+npm install cedrodb@0.9.1        # Node.js 18+
 python -m pip install cedrodb==0.9.1   # Python 3.9+
 ```
 
@@ -55,10 +55,10 @@ One open handle owns a database directory. Operations within it serialize throug
 
 ## Install
 
-Install Node.js from [npm](https://www.npmjs.com/package/cedrodb/v/0.9.0):
+Install Node.js from [npm](https://www.npmjs.com/package/cedrodb/v/0.9.1):
 
 ```sh
-npm install cedrodb@0.9.0
+npm install cedrodb@0.9.1
 ```
 
 Install Python from [PyPI](https://pypi.org/project/cedrodb/0.9.1/). Pip selects a compatible wheel when available; direct release downloads remain available from [the platform selector](https://www.ltavarez.me/labs/cedrodb).

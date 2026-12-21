@@ -8,6 +8,8 @@ on:
 
 permissions:
   contents: read
+  id-token: write
+  attestations: write
 
 jobs:
   test:
@@ -321,3 +323,7 @@ jobs:
             /tmp/cedrodb-site/public/downloads/*
             /tmp/cedrodb-site/public/demos/*.json
           if-no-files-found: error
+      - name: Attest distribution provenance
+        uses: actions/attest-build-provenance@v3
+        with:
+          subject-path: /tmp/cedrodb-site/public/downloads/*

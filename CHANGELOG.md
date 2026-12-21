@@ -1,6 +1,6 @@
 # Changelog
 
-All releases remain experimental. Future work is separate in [the roadmap](docs/roadmap.md).
+Releases before `1.0.0` are pre-stable; the public stability contract and release gates are documented in [docs/stability-contract.md](docs/stability-contract.md).
 
 ## 0.9.1 — 2026-12-14
 
