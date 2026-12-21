@@ -9,6 +9,8 @@ CedroDB follows Semantic Versioning. The `1.0.0` release will freeze the public 
 - CLI commands, `--json` output, exit codes and `cedrodb doctor`.
 - The on-disk log and verified backup readers for every released format fixture.
 - Docker image behavior, `/data` persistence and documented environment variables.
+- The storage baseline documented in [`docs/format-v1.md`](format-v1.md); a new
+  incompatible format requires a versioned migration and new fixtures.
 
 ## Deliberate boundaries
 
@@ -16,4 +18,4 @@ CedroDB remains an embedded, single-process, local-first database. Live document
 
 ## Release gate
 
-The stable release requires passing the Rust and SDK matrix, clean-environment artifact smoke tests, format fixtures, failure-injection tests, fuzz smoke tests, interoperability checks, security review and reproducible artifact verification. A green unit-test run alone is not sufficient evidence for `1.0.0`.
+The stable release requires passing the Rust and SDK matrix, clean-environment artifact smoke tests, format fixtures, failure-injection tests, fuzz smoke tests, interoperability checks, security review, a published security policy and reproducible artifact verification. A green unit-test run alone is not sufficient evidence for `1.0.0`.

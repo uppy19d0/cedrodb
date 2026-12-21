@@ -21,3 +21,5 @@ jobs:
         run: cargo install cargo-fuzz --locked
       - name: Run backup parser smoke
         run: cargo fuzz run backup_restore --fuzz-dir fuzz -- -max_total_time=60 -timeout=10
+      - name: Run log replay smoke
+        run: cargo fuzz run log_replay --fuzz-dir fuzz -- -max_total_time=60 -timeout=10
