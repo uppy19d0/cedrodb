@@ -4,6 +4,8 @@ Releases before `1.0.0` are pre-stable; the public stability contract and releas
 
 ## 0.9.2 — 2026-12-21
 
+- Require serde_json 1.0.157 or newer across the native engine and SDKs.
+
 - Added database verification to the Python CLI with `cedrodb doctor --db PATH --strict --json`.
 - Aligned the Node.js and Python SDK releases. The storage format stays at v1.
 
