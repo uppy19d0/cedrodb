@@ -48,6 +48,6 @@ def doctor_database(db):
         "checks": {
             "log_verified": True,
             "handle_not_poisoned": not diagnostics["poisoned"],
-            "writer_inactive": not diagnostics["writerActive"],
+            "writer_inactive": not diagnostics["writer_active"],
         },
     }

@@ -172,7 +172,7 @@ export class AgentStore<T extends JsonValue = JsonValue> {
   /** Save state and optional application writes in one transaction; conflicts return current checkpoint. */
   checkpoint(threadId: string, state: T, options?: CheckpointOptions): CheckpointResult<T>;
 }
-export const version: '0.9.1';
+export const version: '0.9.2';
 
 /** Stable `code` values carried by errors thrown from the native engine. Messages are unchanged. */
 export declare const ErrorCode: {

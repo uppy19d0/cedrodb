@@ -4,13 +4,23 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cedrodb-client"
-version = "0.1.0"
+version = "0.2.0"
 description = "A provider-independent Python RAG client for the CedroDB embedded database"
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT"}
 authors = [{name = "Luis Tavarez"}]
 dependencies = ["cedrodb>=0.9.1,<0.10"]
+
+[project.optional-dependencies]
+ann = ["hnswlib>=0.8", "numpy>=1.24,<2"]
+files = ["pypdf>=6", "beautifulsoup4>=4.12"]
+server = ["fastapi>=0.115", "uvicorn>=0.30", "prometheus-client>=0.20"]
+mcp = ["mcp>=1.9,<2"]
+frameworks = ["langchain-core>=0.3", "llama-index-core>=0.12"]
+
+[project.scripts]
+cedro-knowledge = "cedrodb_client.tools:main"
 
 [project.urls]
 Repository = "https://github.com/uppy19d0/cedrodb"

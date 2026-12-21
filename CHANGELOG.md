@@ -2,6 +2,11 @@
 
 Releases before `1.0.0` are pre-stable; the public stability contract and release gates are documented in [docs/stability-contract.md](docs/stability-contract.md).
 
+## 0.9.2 — 2026-12-21
+
+- Added database verification to the Python CLI with `cedrodb doctor --db PATH --strict --json`.
+- Aligned the Node.js and Python SDK releases. The storage format stays at v1.
+
 ## 0.9.1 — 2026-12-14
 
 - Added a Python RAG index for model-scoped document ingestion, atomic replacement and deletion, and hybrid retrieval with source citations. Includes an offline quickstart and regression tests.

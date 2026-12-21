@@ -19,7 +19,7 @@ from typing import (
 
 from ._native import CedroError, DatabaseClosedError, NativeDatabase
 
-__version__ = "0.9.1"
+__version__ = "0.9.2"
 
 # Every CedroError carries a stable ``code`` attribute (same strings as the Node binding).
 ERROR_CODES = (

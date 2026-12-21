@@ -4,8 +4,10 @@
 layer for RAG applications.** It uses the Python SDK's `RagIndex`, without adding
 an LLM, embedding service or a second storage engine.
 
-Version 0.1.0 is a pre-1.0 integration client. This client is distributed from the source tree
-and as a wheel on the project website; it is not yet published on PyPI. The
+See the [KnowledgeBase guide](KNOWLEDGE.md) for the 0.2.0 client
+with Ollama, file ingestion, HNSW, local inspection, MCP and framework adapters.
+The website wheel is version 0.1.0 and only supports the original RagClient.
+The 0.2.0 client is installed from the source tree. The
 database package `cedrodb>=0.9.1,<0.10` is a separate dependency.
 
 ## Install from the checkout

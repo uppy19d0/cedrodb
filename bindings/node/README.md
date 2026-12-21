@@ -22,7 +22,7 @@ A small embedded document database powered by the CedroDB Rust engine through N-
 ## Install
 
 ```sh
-npm install cedrodb@0.9.1
+npm install cedrodb@0.9.2
 ```
 
 Requires **Node.js 18 or newer**. ESM, CommonJS and TypeScript are supported; the package has no npm runtime dependencies.

@@ -594,4 +594,4 @@ const ErrorCode = Object.freeze({
   UNKNOWN: 'CEDRO_UNKNOWN',
 });
 
-module.exports = { Database, Collection, Queue, AgentStore, ErrorCode, version: '0.9.1' };
+module.exports = { Database, Collection, Queue, AgentStore, ErrorCode, version: '0.9.2' };
