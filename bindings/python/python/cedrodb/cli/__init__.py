@@ -3,7 +3,7 @@ import json
 import sys
 
 from .. import CedroError, Database
-from .database import maintenance, open_database
+from .database import doctor_database, maintenance, open_database
 from .documents import execute
 from .errors import CliUsageError
 from .io import input_json
@@ -29,7 +29,12 @@ def main(argv=None):
         # Read and validate JSON before opening any application database.
         payload = input_json(args) if args.command in ("put", "batch") else None
         if args.command == "doctor":
-            result, status = {"native_extension_loaded": True, "environment": environment()}, 0
+            if args.db:
+                with open_database(args) as db:
+                    result = {"environment": environment(), "database": doctor_database(db)}
+                status = 0 if result["database"]["healthy"] or not args.strict else 1
+            else:
+                result, status = {"native_extension_loaded": True, "environment": environment()}, 0
         elif args.command == "benchmark":
             result, status = benchmark(args.records, args.iterations, args.batch_size, args.warmup), 0
         elif args.command == "restore":

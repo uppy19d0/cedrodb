@@ -28,7 +28,7 @@ El changefeed reutiliza los frames del registro. Un vector de offsets u64 permit
 
 Una página respeta el límite solicitado de transacciones y un presupuesto de frames codificados de `max_frame_bytes + 12`. Las transacciones son indivisibles. Los futuros cambios de retención/compactación deberán definir cómo se conservan o invalidan cursores; no están implementados.
 
-## Formato experimental
+## Formato de almacenamiento
 
 Todos los enteros del framing usan little endian.
 

@@ -5,7 +5,7 @@
 
 A small embedded document database powered by the CedroDB Rust engine through N-API. Store JSON locally, commit related changes together, query indexed fields, and replay durable transactions without running a database server.
 
-**Experimental 0.9 release.** CedroDB keeps active documents in memory and persists a checksummed transaction log. Capabilities include query diagnostics/profiles, exact local text/vector retrieval, revision-protected agent checkpoints, durable local job queues, guarded transactions and verified backups. It is intended for evaluation, local tools and applications whose storage limits fit the documented memory model.
+**Pre-1.0 public release.** CedroDB keeps active documents in memory and persists a checksummed transaction log. Capabilities include query diagnostics/profiles, exact local text/vector retrieval, revision-protected agent checkpoints, durable local job queues, guarded transactions and verified backups. It is designed for local tools and applications whose storage limits fit the documented memory model.
 
 [Project](https://github.com/uppy19d0/cedrodb) · [Architecture](https://github.com/uppy19d0/cedrodb/blob/main/docs/architecture.md) · [Backup and recovery](https://github.com/uppy19d0/cedrodb/blob/main/docs/backups.md) · [Python API](https://github.com/uppy19d0/cedrodb/tree/main/bindings/python) · [Interactive demo](https://www.ltavarez.me/labs/cedrodb)
 
@@ -13,7 +13,7 @@ A small embedded document database powered by the CedroDB Rust engine through N-
 >
 > - **Single process.** One open handle owns a database directory; there is no multi-process access, server or replication.
 > - **Data in RAM.** All live documents and indexes are held in memory (default state limit 64 MiB); it cannot hold more data than fits in memory, and reopening replays the whole log.
-> - **Experimental 0.x.** Not production validated; on-disk and API stability is not promised before 1.0.
+> - **Pre-1.0 compatibility.** The stable contract is being finalized; review on-disk and API compatibility notes before upgrading.
 > - **Durable by default, at a cost.** Every commit calls `fsync` (`sync_all`) before it becomes visible; this protects against process kill, not a guarantee against every power-loss or hardware fault.
 > - **No SQL.** Choose SQLite or another mature database when you need SQL, multi-process access or data larger than memory.
 >

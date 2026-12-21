@@ -1,4 +1,4 @@
-//! CedroDB is an experimental embedded JSON database with an append-only log.
+//! CedroDB is a local-first embedded JSON database with an append-only log.
 //!
 //! A transaction becomes visible after its entire frame has been written and
 //! `sync_all` succeeds. One handle owns the directory's database file at a time.

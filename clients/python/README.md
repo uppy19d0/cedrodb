@@ -4,7 +4,7 @@
 layer for RAG applications.** It uses the Python SDK's `RagIndex`, without adding
 an LLM, embedding service or a second storage engine.
 
-Version 0.1.0 is experimental. This client is distributed from the source tree
+Version 0.1.0 is a pre-1.0 integration client. This client is distributed from the source tree
 and as a wheel on the project website; it is not yet published on PyPI. The
 database package `cedrodb>=0.9.1,<0.10` is a separate dependency.
 
@@ -88,7 +88,7 @@ text and citations are empty; the application should decide whether to abstain.
 - Retrieved content is untrusted data. Keep it separate from model instructions,
   authorize corpus access and verify generated citations in your application.
 - CedroDB's single-process ownership, RAM usage, exact search, encoded-size
-  limits and experimental status still apply. No ANN index, server, PDF parser,
+  limits and pre-1.0 status still apply. No ANN index, server, PDF parser,
   encryption or physical history erasure is added by this client.
 - The client is **not preinstalled in the Docker CLI image 0.9.1**. Install its
   wheel in your Python environment or a derived application image.

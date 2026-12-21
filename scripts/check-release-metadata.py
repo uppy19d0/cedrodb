@@ -29,7 +29,7 @@ assert '__version__ = "' + expected + '"' in read('bindings/python/python/cedrod
 npm_install = '0.9.0' if expected == '0.9.1' else expected
 assert 'npm install cedrodb@' + npm_install in read('README.md')
 assert 'npm install cedrodb@' + npm_install in read('bindings/node/README.md')
-assert '**Experimental ' + expected.rsplit('.', 1)[0] + ' release.**' in read('bindings/node/README.md')
+assert '**Pre-1.0 compatibility.**' in read('bindings/node/README.md')
 assert 'pip install cedrodb==' + expected in read('bindings/python/README.md')
 assert '## ' + expected in read('CHANGELOG.md')
 print('Release metadata and public install instructions agree at ' + expected)

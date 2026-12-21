@@ -59,6 +59,15 @@ class CliTests(unittest.TestCase):
         self.assertEqual(self.data("stats", "--db", self.db)["records"], 0)
         self.run_cli("get", "items", "x", "--db", self.db, "--unknown", status=2)
 
+    def test_doctor_verifies_a_database_without_mutating_it(self):
+        self.initialize()
+        self.data("put", "items", "one", "--db", self.db, "--value", '{"ok":true}')
+        report = self.data("doctor", "--db", self.db, "--strict", "--json")
+        self.assertTrue(report["database"]["healthy"])
+        self.assertTrue(report["database"]["checks"]["log_verified"])
+        self.assertEqual(report["database"]["stats"]["records"], 1)
+        self.assertEqual(self.data("stats", "--db", self.db)["records"], 1)
+
     def test_put_get_null_and_missing_are_distinct(self):
         self.initialize()
         self.data("put", "items", "null", "--db", self.db, "--value", "null")

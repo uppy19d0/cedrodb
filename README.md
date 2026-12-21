@@ -6,7 +6,7 @@
 
 CedroDB is an embedded database with a Rust engine and native Node.js/TypeScript and Python libraries. Save an agent checkpoint and its document/outbox writes in one transaction, reject stale checkpoint revisions, and retrieve local memory using text, supplied embeddings or both. Documents, jobs, backups and a durable changefeed share one storage format.
 
-**CedroDB 0.9 is a public product release.** It is delivered through incremental, tested releases with an explicit local-first scope. Review the single-process and memory boundaries against your workload; CedroDB makes no blanket superiority claims against SQLite, MDBX, UnQLite or DuckDB.
+**CedroDB is a serious pre-1.0 public product.** It is delivered through tested releases with an explicit local-first scope and a stable operational toolkit. Review the single-process and memory boundaries against your workload; CedroDB makes no blanket superiority claims against SQLite, MDBX, UnQLite or DuckDB.
 
 [CLI commands](docs/cli.md) · [Performance tools](docs/performance.md) · [Installation guide](docs/installation.md) · [Agents and retrieval](docs/agents.md) · [Research](docs/ai-research.md) · [Node API](bindings/node/README.md) · [Python API](bindings/python/README.md) · [Backups](docs/backups.md) · [Recipes](docs/use-cases.md) · [Local jobs](docs/jobs.md) · [Changelog](CHANGELOG.md) · [Road to 1.0](docs/roadmap.md) · [Live examples](https://www.ltavarez.me/labs/cedrodb)
 

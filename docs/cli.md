@@ -33,7 +33,7 @@ cedrodb init --db ./local-data
 | `backup FILE` | Write a new verified full-history backup file |
 | `restore FILE` | Restore into a directory that does not exist |
 | `changes` | Read complete transactions after an exclusive cursor |
-| `doctor` | Interpreter, architecture and native runtime details |
+| `doctor` | Interpreter/runtime details; with `--db`, a read-only integrity and health report |
 | `benchmark` | Isolated synthetic workload in a temporary directory |
 
 Database commands require `--db PATH`, or `CEDRODB_PATH`. Only `init` creates an application database; a mistyped path on an existing-database command returns an error. `restore` requires a new destination. Each invocation holds the engine's exclusive lock and closes the handle on exit.
@@ -41,6 +41,8 @@ Database commands require `--db PATH`, or `CEDRODB_PATH`. Only `init` creates an
 ## JSON input and output
 
 Successful data output is JSON, indented by default. `--json`, before or after the command, emits compact JSON and formats errors as JSON on stderr. Help and version remain ordinary text. stdout contains no diagnostic banners.
+
+For deployment checks, run `cedrodb doctor --db ./local-data --strict --json`. It verifies the complete log without repairing it and returns a non-zero exit code when the handle is poisoned or the health checks fail.
 
 `put` and `batch` require exactly one of `--value JSON`, `--file PATH`, or `--stdin`. Prefer files or stdin when values should not appear in shell history or process arguments. Input is limited to 16 MiB, decoded as strict UTF-8 JSON, and rejects duplicate object keys and nonfinite numbers. Engine document and transaction limits also apply.
 

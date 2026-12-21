@@ -31,3 +31,23 @@ def maintenance(db, args):
     if args.command == "changes":
         return db.changes(since=args.since, limit=args.limit)
     raise CliUsageError("unknown maintenance command")
+
+
+def doctor_database(db):
+    """Return a read-only health report suitable for CI and operators."""
+    diagnostics = db.diagnostics()
+    integrity = db.verify()
+    healthy = not diagnostics["poisoned"]
+    return {
+        "healthy": healthy,
+        "integrity": integrity,
+        "stats": diagnostics["stats"],
+        "limits": diagnostics["limits"],
+        "collections": diagnostics["collections"],
+        "session": diagnostics["session"],
+        "checks": {
+            "log_verified": True,
+            "handle_not_poisoned": not diagnostics["poisoned"],
+            "writer_inactive": not diagnostics["writerActive"],
+        },
+    }

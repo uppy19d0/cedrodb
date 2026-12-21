@@ -28,7 +28,9 @@ def create_parser():
             sub.add_argument("--db", type=Path, default=default, required=not default, help="database directory (or CEDRODB_PATH)")
         return sub
 
-    command("doctor", "Show interpreter and native runtime details", database=False)
+    doctor = command("doctor", "Check runtime and optionally verify a database", database=False)
+    doctor.add_argument("--db", type=Path, help="database directory to verify")
+    doctor.add_argument("--strict", action="store_true", help="exit non-zero when the database is unhealthy")
     bench = command("benchmark", "Measure an isolated synthetic workload", database=False)
     for flag, low, high, default in [("records", 10, 10000, 1000), ("iterations", 1, 1000, 30), ("batch-size", 1, 1000, 100), ("warmup", 0, 100, 3)]:
         bench.add_argument("--" + flag, type=bounded_integer(low, high), default=default)
