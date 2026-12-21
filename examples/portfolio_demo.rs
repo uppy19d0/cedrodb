@@ -399,7 +399,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             "Session diagnostics and measured query/search profiles with actual index use"
         ],
         "limitations": [
-            format!("Experimental v{}: not production validated", env!("CARGO_PKG_VERSION")),
+            format!("CedroDB v{}: pre-1.0 public release", env!("CARGO_PKG_VERSION")),
             "One open database handle/process and one active write transaction",
             "Committed data is held in memory; no log compaction or retention",
             "Equality indexes are recreated per handle and use additional memory",

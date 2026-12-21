@@ -20,7 +20,7 @@ desktop application state, or small services that need JSON documents without ru
 server. The Python package calls the Rust engine directly; it does not spawn a
 process or maintain a second Python storage implementation.
 
-**Experimental software.** Active documents and indexes live in RAM, a directory
+**Pre-1.0 public software.** Active documents and indexes live in RAM, a directory
 has one owning handle/process, and the log currently has no compaction. See the
 limits below before choosing it for important data. There are no performance
 claims or production-readiness guarantees.
@@ -46,7 +46,7 @@ with Database('./app.cedro') as db:
 >
 > - **Single process.** One open handle owns a database directory; there is no multi-process access, server or replication.
 > - **Data in RAM.** All live documents and indexes are held in memory (default state limit 64 MiB); it cannot hold more data than fits in memory, and reopening replays the whole log.
-> - **Experimental 0.x.** Not production validated; on-disk and API stability is not promised before 1.0.
+> - **Pre-1.0 compatibility.** The stable contract is being finalized; review on-disk and API compatibility notes before upgrading.
 > - **Durable by default, at a cost.** Every commit calls `fsync` (`sync_all`) before it becomes visible; this protects against process kill, not a guarantee against every power-loss or hardware fault.
 > - **No SQL.** Choose SQLite or another mature database when you need SQL, multi-process access or data larger than memory.
 >

@@ -12,7 +12,7 @@ license = { text = "MIT" }
 authors = [{ name = "Luis Tavarez" }]
 keywords = ["embedded", "database", "rust", "agent-memory", "checkpoints", "vector-search", "hybrid-search", "local-first", "json", "document-database", "append-only-log", "outbox", "job-queue"]
 classifiers = [
-  "Development Status :: 3 - Alpha",
+  "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
   "License :: OSI Approved :: MIT License",
   "Operating System :: MacOS",

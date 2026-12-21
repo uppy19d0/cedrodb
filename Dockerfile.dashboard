@@ -1,5 +1,6 @@
 # Build after publishing the matching CedroDB CLI image.
-FROM uppython19/cedrodb:0.9.1
+ARG CEDRODB_VERSION=0.9.1
+FROM uppython19/cedrodb:${CEDRODB_VERSION}
 LABEL org.opencontainers.image.title="CedroDB Dashboard" \
       org.opencontainers.image.description="Local web dashboard for exploring CedroDB collections and retrieval" \
       org.opencontainers.image.source="https://github.com/uppy19d0/cedrodb"

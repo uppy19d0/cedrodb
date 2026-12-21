@@ -188,7 +188,7 @@ derivada. Su dependencia es la base de datos `cedrodb>=0.9.1,<0.10`.
 
 ```sh
 python -m pip install cedrodb==0.9.1
-npm install cedrodb@0.9.0
+npm install cedrodb@0.9.1
 ```
 
 El helper `RagIndex` pertenece al SDK Python; Node.js ofrece búsqueda y checkpoints mediante sus APIs de colecciones y agentes. La imagen Docker incluye Python, no Node.js.
